@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vibration Client</title>
+</head>
+<body>
+  <h1>Listening for vibration...</h1>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script>
+    const socket = io('http://YOUR_PC_IP:3000');
+
+    socket.on('vibrate', (pattern) => {
+      console.log('Vibration received:', pattern);
+      if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+      }
+    });
+  </script>
+</body>
+</html>

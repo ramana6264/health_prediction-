@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Health Notifications</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    .navbar {
+      position: fixed; top: 0; width: 100%;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: white; display: flex; justify-content: space-between;
+      align-items: center; padding: 15px 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); z-index: 1000;
+    }
+    .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px;margin-right: 275px; }
+    .nav-links { list-style: none; display: flex; }
+    .nav-links li { margin: 0 15px; }
+    .nav-links a {
+      text-decoration: none; color: white; font-size: 16px; font-weight: bold;
+      position: relative; padding: 8px 12px; transition: 0.3s;
+    }
+    .nav-links a:hover::after {
+      content: ''; position: absolute; left: 0; bottom: -5px;
+      width: 100%; height: 3px; background: white;
+    }
+    .menu-icon { display: none; font-size: 30px; cursor: pointer; color: white; }
+    .badge {
+      background-color: red; color: white; padding: 3px 8px;
+      border-radius: 50%; font-size: 12px; position: relative; top: -5px; left: 5px;
+    }
+    #notificationPopup {
+      position: absolute; top: 60px; right: 30px;
+      background: white; color: #333; padding: 15px;
+      border: 1px solid #ccc; border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: none; z-index: 1001; width: 300px;
+      opacity: 0; /* Initially hidden */
+      transition: opacity 0.3s ease-in-out;
+    }
+    #notificationPopup.show {
+      opacity: 1; /* When visible */
+    }
+    #notificationPopup div {
+      border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;
+    }
+    .content { margin-top: 100px; padding: 50px; text-align: center; }
+    @media (max-width: 768px) {
+      .menu-icon {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+    }
+    #notificationPopup {
+  position: absolute; /* Absolute positioning for the dropdown effect */
+  top: 100%; /* Position below the bell icon */
+  right: 0;  /* Align to the right of the bell icon */
+  background: white;
+  color: #333;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: none; /* Initially hidden */
+  opacity: 0;   /* Initially hidden */
+  transition: opacity 0.3s ease-in-out;
+  min-width: 200px; /* Optional: you can set a width for the dropdown */
+}
+
+#notificationPopup.show {
+  opacity: 1; /* When visible */
+  display: block;
+}
+.img{
+    width: 50px;
+    height: 50px;
+    mix-blend-mode:difference;
+  }
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div  class="logo">
+    <img src="/images/health.png" alt="Logo" class="img">Health prediction</div>
+  <ul class="nav-links">
+    <li><a href="/user/home">Home</a></li>
+    <li>
+      <a href="/user/notifications" id="notificationDropdown">
+        <i class="fas fa-bell"></i>
+        <span id="notificationCount" class="badge">0</span>
+      </a>
+    </li>
+    <li><a href="/logout">Logout</a></li>
+  </ul>
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div id="notificationPopup"></div>
+
+
+
+<script>let popupInitialized = false;
+
+  async function loadNotifications() {
+    try {
+      const res = await fetch('/user/notifications');
+      const notifications = await res.json();
+  
+      const count = document.getElementById("notificationCount");
+      count.innerText = notifications.length;
+      count.style.display = notifications.length > 0 ? 'inline-block' : 'none';
+  
+      const dropdown = document.getElementById("notificationDropdown");
+      const popup = document.getElementById("notificationPopup");
+  
+      // Clear the existing content of the popup
+      popup.innerHTML = '';
+  
+      if (notifications.length === 0) {
+        popup.innerHTML = '<p>No notifications available.</p>';
+      }
+  
+      // Add each notification to the popup
+      notifications.forEach(n => {
+        const notificationHTML = `
+          <div>
+            <strong>${n.title || "Alert"}</strong><br>
+            <small>${new Date(n.date).toLocaleString()}</small><br>
+            <p>${n.message}</p>
+          </div>
+        `;
+        popup.innerHTML += notificationHTML;
+      });
+  
+      // Toggle popup visibility when the bell icon is clicked
+      if (!popupInitialized) {
+        dropdown.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isVisible = popup.classList.contains('show');
+  
+          // Position the popup below the bell icon dynamically
+          const dropdownRect = dropdown.getBoundingClientRect();
+          popup.style.left = `${dropdownRect.left}px`; // Align with bell icon horizontally
+          popup.style.top = `${dropdownRect.bottom + window.scrollY}px`; // Position it below the bell
+  
+          // Toggle visibility
+          if (isVisible) {
+            popup.classList.remove('show');
+          } else {
+            popup.classList.add('show');
+          }
+        });
+        popupInitialized = true;
+      }
+  
+      // Hide the popup when clicked outside of it
+      document.addEventListener('click', function (e) {
+        if (!popup.contains(e.target) && !dropdown.contains(e.target)) {
+          popup.classList.remove('show');
+        }
+      });
+  
+    } catch (err) {
+      console.error("Failed to load notifications", err);
+    }
+  }
+  
+  window.addEventListener('load', loadNotifications);
+</script>  
+</body>
+</html>

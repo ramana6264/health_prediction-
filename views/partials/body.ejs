@@ -1,0 +1,99 @@
+<style>
+body {
+    padding-top: 120px; /* Adjust this value based on your navbar height */
+}
+.health-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.box h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.box p {
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+</style><div class="health-section">
+    <div class="box">
+        <h3 >symptoms checker</h3>
+        <p>To verify the patient desises with symptoms click below. </p>
+        <button onclick="window.location.href='/user/sympCker';">check</button>
+    </div>
+    <div class="box">
+        <h3>Patient Dashboard</h3>
+        <p>check the patient history, risk analysis. </p>
+        <button onclick="window.location.href='/user/history';">check</button>
+    </div>
+    <div class="box">
+        <h3>Doctor Camp Scheduler</h3>
+        <p>Maps, scheduled camps, high-risk zones.</p>
+        <!-- <button onclick="window.location.href='/user/camp';">check</button> -->
+        <button onclick="window.location.href='/user/camp';">check</button> <!-- Example userId -->
+    </div>
+    <div class="box">
+        <h3>Medicine Recommender</h3>
+        <p>Enter Disease, find solution for it. </p>
+        <button onclick="window.location.href='/user/tablet';">check</button> 
+    </div>
+    <div class="box">
+        <h3>check you Health</h3>
+        <p>patient symptoms,history </p>
+        <button onclick="window.location.href='/find-disease';">check</button> 
+    </div>
+</div>
+<footer>
+    <p>&copy AI-Powered Disease Prediction</p>
+</footer>

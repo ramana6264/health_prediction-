@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Medicine Finder</title>
+    <link rel="stylesheet" href="/css/tablet.css">
+    <%- include ("./partials/head") %>
+</head>
+<body>
+    <%- include ("./partials/nav") %>
+    <div class="container">
+        <h1 class="title">Disease Medicine Finder</h1>
+        <form action="/search" method="POST" class="search-form">
+            <input type="text" name="disease_name" placeholder="Enter Disease Name" required>
+            <button type="submit">Search</button>
+        </form>
+        
+        <% if (medicine) { %>
+            <div class="result fade-in">
+                <h2>Medicine Found</h2>
+                <p><strong>Medicine Name:</strong> <%= medicine.medicine_name %></p>
+                <p><strong>Usage:</strong> <%= medicine.Med_use %></p>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <p class="error shake"><%= error %></p>
+        <% } %>
+    </div>
+    <%- include ("./partials/script") %>
+</body>
+</html>

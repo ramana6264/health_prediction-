@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Medical Camps</title>
+    <link rel="stylesheet" href="/css/camp.css">
+</head>
+<body>
+    <h1>Upcoming Medical Camps</h1>
+
+    <% if (camps && camps.length > 0) { %>
+        <table border="1">
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Location</th>
+            </tr>
+            <% camps.forEach(camp => { %>
+            <tr>
+                <td><%= new Date(camp.date).toDateString() %></td>
+                <td><%= camp.time %></td>
+                <td><%= camp.location %></td>
+            </tr>
+            <% }) %>
+        </table>
+    <% } else { %>
+        <p>No upcoming medical camps.</p>
+    <% } %>
+
+    <!-- ✅ Add Back Button -->
+    <button onclick="window.location.href='/user/home';">Back to Home</button>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Post Medical Camp</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Post Medical Camp</h1>
+
+        <form action="/doctor/post-camp" method="POST">
+            <label>Date:</label>
+            <input type="date" name="date" required>
+
+            <label>Time:</label>
+            <input type="time" name="time" required>
+
+            <label>Location:</label>
+            <input type="text" name="location" placeholder="Enter location" required>
+
+            <button type="submit">Post Camp</button>
+        </form>
+
+        <a href="/doctor/logout"><button>Logout</button></a>
+    </div>
+</body>
+</html>

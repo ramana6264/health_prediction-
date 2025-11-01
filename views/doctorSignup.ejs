@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Doctor Signup</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Doctor Signup</h1>
+        <form action="/doctor/signup" method="POST">
+            <label>Name:</label>
+            <input type="text" name="name" placeholder="Full Name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Email" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Signup</button>
+        </form>
+        <p>Already have an account? <a href="/doctor/login">Login</a></p>
+    </div>
+</body>
+</html>
