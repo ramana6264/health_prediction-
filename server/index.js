@@ -16,6 +16,9 @@ function createApp() {
     getDb();
 
     const app = express();
+    if (process.env.NODE_ENV === "production") {
+        app.set("trust proxy", 1);
+    }
     app.use(express.json({ limit: "15mb" }));
     app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 
@@ -27,6 +30,7 @@ function createApp() {
             saveUninitialized: false,
             cookie: {
                 httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
                 sameSite: "lax",
                 maxAge: 1000 * 60 * 60 * 24 * 7
             }

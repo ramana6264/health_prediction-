@@ -5,7 +5,8 @@ const bcrypt = require("bcryptjs");
 const { generateId, encryptText } = require("../utils/crypto");
 
 const DATA_DIR = path.join(__dirname, "..", "data");
-const UPLOADS_DIR = path.join(__dirname, "..", "uploads");
+const UPLOADS_DIR =
+    process.env.UPLOADS_DIR || path.join(__dirname, "..", "uploads");
 const SCHEMA_PATH = path.join(__dirname, "schema.sql");
 
 let dbInstance = null;
