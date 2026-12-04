@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+venv/
+frontend/dist/
+.env
+data/
+server/data/
+server/uploads/
+*.sqlite
+*.db
